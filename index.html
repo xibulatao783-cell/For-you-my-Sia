@@ -5,77 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Para sa Pinaka-Special ✨</title>
     <style>
-        body { 
-            background-color: #ffdeeb; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            height: 100vh; 
-            margin: 0; 
-            font-family: 'Comic Sans MS', cursive, sans-serif; 
-            overflow: hidden; 
-        }
-        .container { 
-            text-align: center; 
-            background: white; 
-            padding: 30px; 
-            border-radius: 25px; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
-            width: 85%; 
-            max-width: 350px; 
-        }
+        body { background-color: #ffdeeb; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: 'Comic Sans MS', cursive, sans-serif; overflow: hidden; }
+        .container { text-align: center; background: white; padding: 30px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 85%; max-width: 350px; }
         h1 { color: #d63384; font-size: 20px; line-height: 1.4; margin-bottom: 20px; }
         img { width: 140px; margin-bottom: 20px; }
         
-        /* ITO ANG PAGHIHIWALAY NG BUTTONS */
+        /* ITO ANG MAGPAPAHIWALAY SA KANILA */
         .btn-group { 
             display: flex; 
-            justify-content: space-evenly; /* Pinaghihiwalay sila sa magkabilang side */
+            justify-content: space-around; 
             align-items: center; 
             margin-top: 20px;
             height: 60px;
             position: relative;
         }
         
-        button { 
-            padding: 12px 25px; 
-            font-size: 18px; 
-            border: none; 
-            border-radius: 15px; 
-            cursor: pointer; 
-            font-weight: bold; 
-            transition: 0.3s;
-            min-width: 100px; /* Para parehas ang laki */
-        }
-        
+        button { padding: 12px 20px; font-size: 18px; border: none; border-radius: 15px; cursor: pointer; font-weight: bold; transition: 0.3s; min-width: 100px; }
         #yesBtn { background-color: #4CAF50; color: white; }
         #noBtn { background-color: #f44336; color: white; position: relative; }
     </style>
 </head>
 <body>
-
     <div class="container">
         <h1 id="header">Just wanted to say... you make my day brighter. Can I keep making you smile? ✨</h1>
         <img id="chiikawa" src="https://media.tenor.com">
-        
         <div class="btn-group">
             <button id="yesBtn" onclick="showLove()">Yes! 😊</button>
             <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No ☹️</button>
         </div>
     </div>
-
     <script>
         function moveButton() {
             const noBtn = document.getElementById('noBtn');
-            // Random movement para sa CP screen
             const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 20);
             const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 20);
-            
             noBtn.style.position = 'fixed';
             noBtn.style.left = x + 'px';
             noBtn.style.top = y + 'px';
         }
-
         function showLove() {
             document.getElementById('header').innerHTML = "I promise to always try my best to make you happy. ❤️✨";
             document.getElementById('chiikawa').src = "https://media.tenor.com";
@@ -84,6 +51,5 @@
             document.getElementById('yesBtn').innerHTML = "See you soon! 🥰";
         }
     </script>
-
 </body>
 </html>
